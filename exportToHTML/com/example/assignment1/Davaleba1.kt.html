@@ -1,0 +1,96 @@
+<html>
+<head>
+<title>Davaleba1.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Davaleba1.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">open </span><span class="s1">class </span><span class="s0">Account</span><span class="s2">(</span><span class="s1">val </span><span class="s0">accountNumber: String</span><span class="s2">, </span><span class="s1">var </span><span class="s0">ownerName: String</span><span class="s2">) {</span>
+    <span class="s0">private </span><span class="s1">var </span><span class="s0">balance: Double </span><span class="s2">= </span><span class="s3">0.0</span>
+
+    <span class="s1">fun </span><span class="s0">getBalance</span><span class="s2">()</span><span class="s0">: Double </span><span class="s2">= </span><span class="s0">balance</span>
+
+    <span class="s1">fun </span><span class="s0">deposit</span><span class="s2">(</span><span class="s0">amount: Double</span><span class="s2">) {</span>
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">amount </span><span class="s2">&gt; </span><span class="s3">0</span><span class="s2">) {</span>
+            <span class="s0">balance </span><span class="s2">+= </span><span class="s0">amount</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Deposit: </span><span class="s1">$</span><span class="s0">amount </span><span class="s4">to account </span><span class="s1">$</span><span class="s0">accountNumber</span><span class="s4">. New balance: </span><span class="s1">$</span><span class="s0">balance</span><span class="s4">&quot;</span><span class="s2">)</span>
+        <span class="s2">} </span><span class="s1">else </span><span class="s2">{</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Deposit failed: amount must be &gt; 0&quot;</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">open </span><span class="s1">fun </span><span class="s0">withdraw</span><span class="s2">(</span><span class="s0">amount: Double</span><span class="s2">) {</span>
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">amount </span><span class="s2">&gt; </span><span class="s3">0 </span><span class="s2">&amp;&amp; </span><span class="s0">balance </span><span class="s2">&gt;= </span><span class="s0">amount</span><span class="s2">) {</span>
+            <span class="s0">balance </span><span class="s2">-= </span><span class="s0">amount</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Withdraw: </span><span class="s1">$</span><span class="s0">amount </span><span class="s4">from account </span><span class="s1">$</span><span class="s0">accountNumber</span><span class="s4">. New balance: </span><span class="s1">$</span><span class="s0">balance</span><span class="s4">&quot;</span><span class="s2">)</span>
+        <span class="s2">} </span><span class="s1">else </span><span class="s2">{</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Withdraw failed for account </span><span class="s1">$</span><span class="s0">accountNumber</span><span class="s4">: insufficient funds or invalid amount&quot;</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s1">fun </span><span class="s0">printInfo</span><span class="s2">() {</span>
+        <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Account info -- Number: </span><span class="s1">$</span><span class="s0">accountNumber</span><span class="s4">, Owner: </span><span class="s1">$</span><span class="s0">ownerName</span><span class="s4">, Balance: </span><span class="s1">${</span><span class="s0">getBalance</span><span class="s2">()</span><span class="s1">}</span><span class="s4">&quot;</span><span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">class </span><span class="s0">SavingsAccount</span><span class="s2">(</span><span class="s0">accountNumber: String</span><span class="s2">, </span><span class="s0">ownerName: String</span><span class="s2">) </span><span class="s0">: Account</span><span class="s2">(</span><span class="s0">accountNumber</span><span class="s2">, </span><span class="s0">ownerName</span><span class="s2">) {</span>
+    <span class="s0">override </span><span class="s1">fun </span><span class="s0">withdraw</span><span class="s2">(</span><span class="s0">amount: Double</span><span class="s2">) {</span>
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">amount </span><span class="s2">&gt; </span><span class="s3">500</span><span class="s2">) {</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Withdraw failed: limit is 500 per transaction for savings accounts (tried: </span><span class="s1">$</span><span class="s0">amount</span><span class="s4">)&quot;</span><span class="s2">)</span>
+            <span class="s1">return</span>
+        <span class="s2">}</span>
+        <span class="s1">super</span><span class="s2">.</span><span class="s0">withdraw</span><span class="s2">(</span><span class="s0">amount</span><span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">class </span><span class="s0">VIPAccount</span><span class="s2">(</span><span class="s0">accountNumber: String</span><span class="s2">, </span><span class="s0">ownerName: String</span><span class="s2">, </span><span class="s0">private </span><span class="s1">val </span><span class="s0">transactionFee: Double </span><span class="s2">= </span><span class="s3">2.0</span><span class="s2">) </span><span class="s0">: Account</span><span class="s2">(</span><span class="s0">accountNumber</span><span class="s2">, </span><span class="s0">ownerName</span><span class="s2">) {</span>
+    <span class="s0">override </span><span class="s1">fun </span><span class="s0">withdraw</span><span class="s2">(</span><span class="s0">amount: Double</span><span class="s2">) {</span>
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">amount </span><span class="s2">&lt;= </span><span class="s3">0</span><span class="s2">) {</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Withdraw failed: amount must be &gt; 0&quot;</span><span class="s2">)</span>
+            <span class="s1">return</span>
+        <span class="s2">}</span>
+        <span class="s1">val </span><span class="s0">totalAmount </span><span class="s2">= </span><span class="s0">amount </span><span class="s2">+ </span><span class="s0">transactionFee</span>
+        <span class="s1">if </span><span class="s2">(</span><span class="s0">getBalance</span><span class="s2">() &gt;= </span><span class="s0">totalAmount</span><span class="s2">) {</span>
+            <span class="s1">super</span><span class="s2">.</span><span class="s0">withdraw</span><span class="s2">(</span><span class="s0">totalAmount</span><span class="s2">)</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;(Included transaction fee of </span><span class="s1">$</span><span class="s0">transactionFee</span><span class="s4">)&quot;</span><span class="s2">)</span>
+        <span class="s2">} </span><span class="s1">else </span><span class="s2">{</span>
+            <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Withdraw failed for account </span><span class="s1">$</span><span class="s0">accountNumber</span><span class="s4">: insufficient funds for amount + fee (needed: </span><span class="s1">$</span><span class="s0">totalAmount</span><span class="s4">)&quot;</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">fun </span><span class="s0">main</span><span class="s2">() {</span>
+    <span class="s1">val </span><span class="s0">acc1 </span><span class="s2">= </span><span class="s0">SavingsAccount</span><span class="s2">(</span><span class="s4">&quot;S101&quot;</span><span class="s2">, </span><span class="s4">&quot;George G.&quot;</span><span class="s2">)</span>
+    <span class="s1">val </span><span class="s0">acc2 </span><span class="s2">= </span><span class="s0">VIPAccount</span><span class="s2">(</span><span class="s4">&quot;V202&quot;</span><span class="s2">, </span><span class="s4">&quot;Mariam A.&quot;</span><span class="s2">)</span>
+
+    <span class="s0">acc1</span><span class="s2">.</span><span class="s0">deposit</span><span class="s2">(</span><span class="s3">1000.0</span><span class="s2">)</span>
+    <span class="s0">acc1</span><span class="s2">.</span><span class="s0">withdraw</span><span class="s2">(</span><span class="s3">300.0</span><span class="s2">)</span>
+    <span class="s0">acc1</span><span class="s2">.</span><span class="s0">withdraw</span><span class="s2">(</span><span class="s3">600.0</span><span class="s2">)</span>
+
+    <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;-----&quot;</span><span class="s2">)</span>
+
+    <span class="s0">acc2</span><span class="s2">.</span><span class="s0">deposit</span><span class="s2">(</span><span class="s3">1000.0</span><span class="s2">)</span>
+    <span class="s0">acc2</span><span class="s2">.</span><span class="s0">withdraw</span><span class="s2">(</span><span class="s3">50.0</span><span class="s2">)</span>
+    <span class="s0">acc2</span><span class="s2">.</span><span class="s0">printInfo</span><span class="s2">()</span>
+
+    <span class="s0">println</span><span class="s2">(</span><span class="s4">&quot;Polymorphism test&quot;</span><span class="s2">)</span>
+    <span class="s1">val </span><span class="s0">accounts: List</span><span class="s2">&lt;</span><span class="s0">Account</span><span class="s2">&gt; = </span><span class="s0">listOf</span><span class="s2">(</span><span class="s0">acc1</span><span class="s2">, </span><span class="s0">acc2</span><span class="s2">)</span>
+    <span class="s1">for </span><span class="s2">(</span><span class="s0">account </span><span class="s1">in </span><span class="s0">accounts</span><span class="s2">) {</span>
+        <span class="s0">account</span><span class="s2">.</span><span class="s0">deposit</span><span class="s2">(</span><span class="s3">50.0</span><span class="s2">)</span>
+        <span class="s0">account</span><span class="s2">.</span><span class="s0">printInfo</span><span class="s2">()</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
